@@ -9,6 +9,11 @@ import {
     CarouselPlayPause,
 } from "../../components/ui/carousel";
 import { ProductCarouselSkeleton } from "./product-carousel-skeleton";
+import {
+    Button,
+    ButtonSpinner,
+} from "../../components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "../../components/ui/dropdown-menu";
 
 export function HomePage() {
     return (
@@ -63,6 +68,41 @@ export function HomePage() {
                     <CarouselPlayPause />
                 </div>
             </Carousel>
+
+            <Button loading>
+                <ButtonSpinner />
+                Saving...
+            </Button>
+
+            <DropdownMenu>
+                <DropdownMenuTrigger
+                    class="rounded-full border-0 bg-primary text-on-primary"
+                >
+                    My Account
+                </DropdownMenuTrigger>
+
+                <DropdownMenuContent
+                    align="end"
+                    side="bottom"
+                    sideOffset={12}
+                    class="min-w-56 rounded-xl shadow-xl"
+                >
+                    <DropdownMenuLabel>
+                        My Account
+                    </DropdownMenuLabel>
+
+                    <DropdownMenuSeparator />
+
+                    <DropdownMenuItem href="/profile">
+                        Profile
+                    </DropdownMenuItem>
+
+                    <DropdownMenuItem href="/settings">
+                        Settings
+                    </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+
         </Layout>
     );
 }
