@@ -100,7 +100,10 @@ export function HomePage() {
                     <DropdownMenuItem href="/settings">
                         Settings
                     </DropdownMenuItem>
+                    
+
                 </DropdownMenuContent>
+
             </DropdownMenu>
 
         </Layout>

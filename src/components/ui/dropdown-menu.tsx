@@ -1,5 +1,5 @@
 import { Html } from "@elysia/html";
-import { cn, type NativeProps } from "../utils";
+import { cn, mergeAttrs, type NativeProps } from "../utils";
 
 /* ----------------------------------------
    TYPES
@@ -11,45 +11,6 @@ export type DropdownMenuAlign = "start" | "center" | "end";
 
 export type DropdownMenuSide = "top" | "bottom";
 
-/* ----------------------------------------
-   ATTRIBUTE UTILITIES
-
-   KitaJS attrs supports both strings
-   and objects. Preserve either format.
----------------------------------------- */
-
-function escapeAttr(value: string) {
-    return value
-        .replace(/&/g, "&amp;")
-        .replace(/"/g, "&quot;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
-}
-
-function mergeAttrs(
-    attrs: any,
-    extra: Record<string, unknown>,
-): any {
-    if (typeof attrs === "string") {
-        const additionalAttrs = Object.entries(extra)
-            .filter(([, value]) => value !== undefined && value !== null)
-            .map(([key, value]) => {
-                if (value === true) return key;
-                if (value === false) return "";
-
-                return `${key}="${escapeAttr(String(value))}"`;
-            })
-            .filter(Boolean)
-            .join(" ");
-
-        return [attrs, additionalAttrs].filter(Boolean).join(" ");
-    }
-
-    return {
-        ...(typeof attrs === "object" && attrs !== null ? attrs : {}),
-        ...extra,
-    };
-}
 
 /* ----------------------------------------
    ROOT

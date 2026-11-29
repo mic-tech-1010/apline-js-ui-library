@@ -5,3 +5,5 @@ export type {
   NativeProps,
   ClassValue,
 } from "./types";
+
+export { mergeAttrs } from "./attr";
