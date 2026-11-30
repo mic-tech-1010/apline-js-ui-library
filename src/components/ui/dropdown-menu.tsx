@@ -11,7 +11,6 @@ export type DropdownMenuAlign = "start" | "center" | "end";
 
 export type DropdownMenuSide = "top" | "bottom";
 
-
 /* ----------------------------------------
    ROOT
 ---------------------------------------- */
@@ -44,29 +43,29 @@ export function DropdownMenu({
             class={cn("relative w-fit", className)}
             attrs={mergeAttrs(attrs, {
                 "x-data": `{
-          isOpen: false,
-          openedWithKeyboard: false,
-          leaveTimeout: null,
+                    isOpen: false,
+                    openedWithKeyboard: false,
+                    leaveTimeout: null,
 
-          open() {
-            this.isOpen = true;
-          },
+                    open() {
+                        this.isOpen = true;
+                    },
 
-          close() {
-            this.isOpen = false;
-            this.openedWithKeyboard = false;
-          },
+                    close() {
+                        this.isOpen = false;
+                        this.openedWithKeyboard = false;
+                    },
 
-          toggle() {
-            this.isOpen = !this.isOpen;
-            this.openedWithKeyboard = false;
-          },
+                    toggle() {
+                        this.isOpen = !this.isOpen;
+                        this.openedWithKeyboard = false;
+                    },
 
-          openWithKeyboard() {
-            this.isOpen = true;
-            this.openedWithKeyboard = true;
-          }
-        }`,
+                    openWithKeyboard() {
+                        this.isOpen = true;
+                        this.openedWithKeyboard = true;
+                    }
+                }`,
 
                 ...(closeOnEscape
                     ? {
@@ -109,17 +108,16 @@ export function DropdownMenuTrigger({
             type="button"
             class={cn(
                 "inline-flex items-center justify-center gap-2",
-                "whitespace-nowrap rounded-radius border",
-                "border-outline bg-surface-alt",
-                "px-4 py-2 text-sm font-medium tracking-wide",
-                "text-on-surface transition hover:opacity-75",
-                "focus-visible:outline-2 focus-visible:outline-offset-2",
-                "focus-visible:outline-outline-strong",
+                "whitespace-nowrap rounded-(--radius) border",
+                "border-input bg-background",
+                "px-4 py-2 text-sm font-medium",
+                "text-foreground transition-colors",
+                "hover:bg-accent hover:text-accent-foreground",
+                "focus-visible:outline-none",
+                "focus-visible:ring-2 focus-visible:ring-ring",
+                "focus-visible:ring-offset-2",
+                "focus-visible:ring-offset-background",
                 "disabled:pointer-events-none disabled:opacity-50",
-                "dark:border-outline-dark",
-                "dark:bg-surface-dark-alt",
-                "dark:text-on-surface-dark",
-                "dark:focus-visible:outline-outline-dark-strong",
                 "[&>svg]:size-4 [&>svg]:shrink-0",
                 className,
             )}
@@ -130,8 +128,6 @@ export function DropdownMenuTrigger({
                 "x-on:keydown.space.prevent": "openWithKeyboard()",
                 "x-on:keydown.enter.prevent": "openWithKeyboard()",
                 "x-on:keydown.down.prevent": "openWithKeyboard()",
-                "x-bind:class":
-                    "isOpen || openedWithKeyboard ? 'text-on-surface-strong dark:text-on-surface-dark-strong' : ''",
                 "x-bind:aria-expanded": "isOpen || openedWithKeyboard",
             })}
             {...props}
@@ -181,12 +177,9 @@ export function DropdownMenuContent({
         <div
             class={cn(
                 "absolute z-50 flex w-fit min-w-48 flex-col",
-                "overflow-hidden rounded-radius border",
-                "border-outline bg-surface-alt",
-                "text-on-surface shadow-md",
-                "dark:border-outline-dark",
-                "dark:bg-surface-dark-alt",
-                "dark:text-on-surface-dark",
+                "overflow-hidden rounded-(--radius) border",
+                "border-border bg-popover text-popover-foreground",
+                "shadow-md",
                 contentAlignments[align],
                 positionClasses,
                 className,
@@ -245,8 +238,7 @@ export function DropdownMenuLabel({
         <div
             class={cn(
                 "px-4 py-2 text-xs font-semibold",
-                "text-on-surface-strong",
-                "dark:text-on-surface-dark-strong",
+                "text-foreground",
                 className,
             )}
             {...props}
@@ -262,20 +254,13 @@ export function DropdownMenuLabel({
 
 const itemClasses = [
     "flex w-full items-center gap-2",
-    "bg-surface-alt px-4 py-2 text-left text-sm",
-    "text-on-surface transition-colors",
-    "hover:bg-surface-dark-alt/5",
-    "hover:text-on-surface-strong",
-    "focus-visible:bg-surface-dark-alt/10",
-    "focus-visible:text-on-surface-strong",
-    "focus-visible:outline-hidden",
+    "bg-popover px-4 py-2 text-left text-sm",
+    "text-popover-foreground transition-colors",
+    "hover:bg-accent hover:text-accent-foreground",
+    "focus-visible:bg-accent",
+    "focus-visible:text-accent-foreground",
+    "focus-visible:outline-none",
     "disabled:pointer-events-none disabled:opacity-50",
-    "dark:bg-surface-dark-alt",
-    "dark:text-on-surface-dark",
-    "dark:hover:bg-surface-alt/5",
-    "dark:hover:text-on-surface-dark-strong",
-    "dark:focus-visible:bg-surface-alt/10",
-    "dark:focus-visible:text-on-surface-dark-strong",
     "[&>svg]:size-4 [&>svg]:shrink-0",
 ].join(" ");
 
@@ -385,8 +370,7 @@ export function DropdownMenuShortcut({
         <span
             class={cn(
                 "ml-auto text-xs tracking-widest",
-                "text-on-surface/60",
-                "dark:text-on-surface-dark/60",
+                "text-muted-foreground",
                 className,
             )}
             {...props}
@@ -410,8 +394,7 @@ export function DropdownMenuSeparator({
         <div
             role="separator"
             class={cn(
-                "h-px shrink-0 bg-outline",
-                "dark:bg-outline-dark",
+                "h-px shrink-0 bg-border",
                 className,
             )}
             {...props}

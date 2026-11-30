@@ -18,82 +18,66 @@ export type ButtonVariant =
 const buttonVariants: Record<ButtonVariant, string> = {
     primary: [
         "bg-primary",
-        "border-primary dark:border-primary-dark",
-        "text-on-primary",
-        "dark:bg-primary-dark",
-        "dark:text-on-primary-dark",
+        "text-primary-foreground",
+        "border-primary",
+        "hover:bg-primary/90",
         "focus-visible:outline-primary",
-        "dark:focus-visible:outline-primary-dark",
     ].join(" "),
 
     secondary: [
         "bg-secondary",
-        "border-secondary dark:border-secondary-dark",
-        "text-on-secondary",
-        "dark:bg-secondary-dark",
-        "dark:text-on-secondary-dark",
+        "text-secondary-foreground",
+        "border-secondary",
+        "hover:bg-secondary/80",
         "focus-visible:outline-secondary",
-        "dark:focus-visible:outline-secondary-dark",
     ].join(" "),
 
     alternate: [
-        "bg-surface-alt",
-        "border-surface-alt dark:border-surface-dark-alt",
-        "text-on-surface-strong",
-        "dark:bg-surface-dark-alt",
-        "dark:text-on-surface-dark-strong",
-        "focus-visible:outline-surface-alt",
-        "dark:focus-visible:outline-surface-dark-alt",
+        "bg-accent",
+        "text-accent-foreground",
+        "border-accent",
+        "hover:bg-accent/80",
+        "focus-visible:outline-accent",
     ].join(" "),
 
     inverse: [
-        "bg-surface-dark",
-        "border-surface-dark dark:border-surface",
-        "text-on-surface-dark",
-        "dark:bg-surface",
-        "dark:text-on-surface",
-        "focus-visible:outline-surface-dark",
-        "dark:focus-visible:outline-surface",
+        "bg-foreground",
+        "text-background",
+        "border-foreground",
+        "hover:bg-foreground/90",
+        "focus-visible:outline-foreground",
     ].join(" "),
 
     info: [
-        "bg-info",
-        "border-info",
-        "text-on-info",
-        "dark:bg-info",
-        "dark:text-on-info",
-        "focus-visible:outline-info",
-        "dark:focus-visible:outline-info",
+        "bg-primary/10",
+        "text-primary",
+        "border-primary/20",
+        "hover:bg-primary/20",
+        "focus-visible:outline-primary",
     ].join(" "),
 
     danger: [
-        "bg-danger",
-        "border-danger",
-        "text-on-danger",
-        "dark:bg-danger",
-        "dark:text-on-danger",
-        "focus-visible:outline-danger",
-        "dark:focus-visible:outline-danger",
+        "bg-destructive",
+        "text-destructive-foreground",
+        "border-destructive",
+        "hover:bg-destructive/90",
+        "focus-visible:outline-destructive",
     ].join(" "),
 
     warning: [
-        "bg-warning",
-        "border-warning",
-        "text-on-warning",
-        "dark:bg-warning",
-        "dark:text-on-warning",
-        "focus-visible:outline-warning",
-        "dark:focus-visible:outline-warning",
+        "bg-secondary",
+        "text-secondary-foreground",
+        "border-secondary",
+        "hover:bg-secondary/80",
+        "focus-visible:outline-secondary",
     ].join(" "),
 
     success: [
-        "bg-success",
-        "border-success",
-        "text-on-success",
-        "dark:bg-success",
-        "dark:text-on-success",
-        "focus-visible:outline-success",
-        "dark:focus-visible:outline-success",
+        "bg-primary",
+        "text-primary-foreground",
+        "border-primary",
+        "hover:bg-primary/90",
+        "focus-visible:outline-primary",
     ].join(" "),
 };
 
@@ -150,23 +134,22 @@ export function Button({
         <button
             type="button"
             class={cn(
-                // Base styles
+                // Base
                 "inline-flex items-center justify-center gap-2",
-                "whitespace-nowrap rounded-radius border",
-                "font-medium tracking-wide text-center",
-                "transition hover:opacity-75",
+                "whitespace-nowrap rounded-(--radius) border",
+                "border-border font-medium tracking-wide text-center",
+                "transition-colors",
 
                 // Focus
                 "focus-visible:outline-2",
                 "focus-visible:outline-offset-2",
 
                 // Active
-                "active:opacity-100",
-                "active:outline-offset-0",
+                "active:opacity-80",
 
                 // Disabled
-                "disabled:opacity-75",
-                "disabled:cursor-not-allowed",
+                "disabled:pointer-events-none",
+                "disabled:opacity-50",
 
                 // Variant and size
                 buttonVariants[variant],

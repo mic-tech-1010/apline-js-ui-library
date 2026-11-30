@@ -11,8 +11,8 @@ export function Skeleton({
         <div
             aria-hidden="true"
             class={cn(
-                "animate-pulse rounded-radius",
-                "bg-black/30 dark:bg-gray-dark/30",
+                "animate-pulse rounded-(--radius)",
+                "bg-muted",
                 className,
             )}
             {...props}

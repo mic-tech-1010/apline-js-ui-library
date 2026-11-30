@@ -114,10 +114,9 @@ export function Sidebar({
             aria-label="Sidebar navigation"
             class={cn(
                 "group/sidebar relative z-40 flex h-svh shrink-0 flex-col",
-                "fixed inset-y-0 md:sticky md:top-0 md:translate-x-0",
-                "w-64 border-border bg-white text-zinc-900",
+                "fixed inset-y-0 md:sticky md:top-0",
+                "w-64 border-border bg-sidebar text-sidebar-foreground",
                 "transition-[width,transform] duration-200 ease-in-out",
-                "dark:bg-zinc-950 dark:text-white",
                 side === "left" ? "left-0 border-r" : undefined,
                 side === "right" ? "right-0 border-l" : undefined,
                 variant === "floating"
@@ -154,7 +153,7 @@ export function SidebarInset({
             data-sidebar="inset"
             class={cn(
                 "relative flex min-h-svh min-w-0 flex-1 flex-col",
-                "bg-white dark:bg-zinc-950",
+                "bg-background text-foreground",
                 className,
             )}
             {...props}
@@ -187,10 +186,9 @@ export function SidebarTrigger({
             })}
             class={cn(
                 "inline-flex size-9 shrink-0 items-center justify-center",
-                "rounded-md text-zinc-600 transition-colors",
-                "hover:bg-zinc-100 hover:text-zinc-900",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500",
-                "dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white",
+                "rounded-md text-muted-foreground transition-colors",
+                "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
                 className,
             )}
             {...props}
@@ -262,8 +260,7 @@ export function SidebarRail({
                 "cursor-ew-resize md:flex",
                 "after:absolute after:inset-y-0 after:left-1/2",
                 "after:w-px after:bg-transparent",
-                "hover:after:bg-zinc-300",
-                "dark:hover:after:bg-zinc-700",
+                "hover:after:bg-sidebar-border",
                 className,
             )}
             {...props}
@@ -361,8 +358,7 @@ export function SidebarSeparator({
         <hr
             data-sidebar="separator"
             class={cn(
-                "mx-3 border-0 border-t border-zinc-200",
-                "dark:border-zinc-800",
+                "mx-3 border-0 border-t border-sidebar-border",
                 className,
             )}
             {...props}
@@ -415,8 +411,7 @@ export function SidebarGroupLabel({
             })}
             class={cn(
                 "flex h-8 shrink-0 items-center rounded-md px-2",
-                "text-xs font-medium text-zinc-500",
-                "dark:text-zinc-400",
+                "text-xs font-medium text-sidebar-foreground/70",
                 className,
             )}
             {...props}
@@ -448,9 +443,8 @@ export function SidebarGroupAction({
             })}
             class={cn(
                 "absolute right-3 top-3 flex size-5 items-center justify-center",
-                "rounded-md text-zinc-500 transition-colors",
-                "hover:bg-zinc-100 hover:text-zinc-900",
-                "dark:hover:bg-zinc-900 dark:hover:text-white",
+                "rounded-md text-muted-foreground transition-colors",
+                "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
                 className,
             )}
             {...props}
@@ -567,16 +561,12 @@ export function SidebarMenuButton({
             class={cn(
                 "peer/menu-button flex w-full min-w-0 items-center gap-2",
                 "overflow-hidden rounded-md px-2 text-left outline-none",
-                "transition-colors",
-                "hover:bg-zinc-100 hover:text-zinc-900",
-                "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-zinc-500",
-                "dark:hover:bg-zinc-900 dark:hover:text-white",
-                "data-[active=true]:bg-zinc-100",
+                "text-sidebar-foreground transition-colors",
+                "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+                "data-[active=true]:bg-sidebar-accent",
                 "data-[active=true]:font-medium",
-                "data-[active=true]:text-zinc-900",
-                "dark:data-[active=true]:bg-zinc-900",
-                "dark:data-[active=true]:text-white",
+                "data-[active=true]:text-sidebar-accent-foreground",
                 size === "default" ? "h-9 text-sm" : undefined,
                 size === "sm" ? "h-7 text-xs" : undefined,
                 size === "lg" ? "h-12 text-sm" : undefined,
@@ -611,9 +601,8 @@ export function SidebarMenuAction({
             })}
             class={cn(
                 "absolute right-1 top-1.5 flex size-6 items-center justify-center",
-                "rounded-md text-zinc-500 transition-colors",
-                "hover:bg-zinc-100 hover:text-zinc-900",
-                "dark:hover:bg-zinc-900 dark:hover:text-white",
+                "rounded-md text-muted-foreground transition-colors",
+                "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
                 className,
             )}
             {...props}
@@ -643,8 +632,8 @@ export function SidebarMenuBadge({
             })}
             class={cn(
                 "ml-auto flex h-5 min-w-5 items-center justify-center",
-                "rounded-md px-1 text-xs font-medium",
-                "text-zinc-500 dark:text-zinc-400",
+                "rounded-md bg-sidebar-accent px-1 text-xs font-medium",
+                "text-sidebar-accent-foreground",
                 className,
             )}
             {...props}
@@ -674,8 +663,7 @@ export function SidebarMenuSub({
             })}
             class={cn(
                 "mx-3.5 flex min-w-0 flex-col gap-1",
-                "border-l border-zinc-200 px-2.5 py-1",
-                "dark:border-zinc-800",
+                "border-l border-sidebar-border px-2.5 py-1",
                 className,
             )}
             {...props}
@@ -733,15 +721,12 @@ export function SidebarMenuSubButton({
             aria-current={isActive ? "page" : undefined}
             class={cn(
                 "flex min-w-0 items-center gap-2 overflow-hidden",
-                "rounded-md px-2 text-zinc-500 outline-none",
+                "rounded-md px-2 text-sidebar-foreground/70 outline-none",
                 "transition-colors",
-                "hover:bg-zinc-100 hover:text-zinc-900",
-                "focus-visible:ring-2 focus-visible:ring-zinc-500",
-                "dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-white",
-                "data-[active=true]:bg-zinc-100",
-                "data-[active=true]:text-zinc-900",
-                "dark:data-[active=true]:bg-zinc-900",
-                "dark:data-[active=true]:text-white",
+                "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                "focus-visible:ring-2 focus-visible:ring-sidebar-ring",
+                "data-[active=true]:bg-sidebar-accent",
+                "data-[active=true]:text-sidebar-accent-foreground",
                 size === "sm" ? "h-7 text-xs" : undefined,
                 size === "md" ? "h-8 text-sm" : undefined,
                 className,
@@ -771,11 +756,10 @@ export function SidebarInput({
                 "x-show": "!collapsed || isMobile",
             })}
             class={cn(
-                "h-9 w-full min-w-0 rounded-md border border-zinc-200",
-                "bg-transparent px-3 text-sm outline-none",
-                "placeholder:text-zinc-400",
-                "focus-visible:ring-2 focus-visible:ring-zinc-500",
-                "dark:border-zinc-800 dark:text-white",
+                "h-9 w-full min-w-0 rounded-md border border-sidebar-border",
+                "bg-transparent px-3 text-sm text-sidebar-foreground outline-none",
+                "placeholder:text-muted-foreground",
+                "focus-visible:ring-2 focus-visible:ring-sidebar-ring",
                 className,
             )}
             {...props}
@@ -806,10 +790,10 @@ export function SidebarMenuSkeleton({
             {...props}
         >
             {showIcon && (
-                <div class="size-4 shrink-0 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800" />
+                <div class="size-4 shrink-0 animate-pulse rounded-md bg-sidebar-accent" />
             )}
 
-            <div class="h-4 max-w-[70%] flex-1 animate-pulse rounded-md bg-zinc-200 dark:bg-zinc-800" />
+            <div class="h-4 max-w-[70%] flex-1 animate-pulse rounded-md bg-sidebar-accent" />
         </div>
     );
 }

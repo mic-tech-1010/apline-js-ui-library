@@ -236,6 +236,23 @@ export function CarouselItem({
 }
 
 /* ----------------------------------------
+   CAROUSEL NAVIGATION BUTTON BASE
+---------------------------------------- */
+
+const carouselControlStyles = [
+    "inline-flex items-center justify-center",
+    "rounded-full border border-border",
+    "bg-background/80 text-foreground",
+    "shadow-sm backdrop-blur-sm",
+    "transition-colors",
+    "hover:bg-accent hover:text-accent-foreground",
+    "focus-visible:outline-none",
+    "focus-visible:ring-2 focus-visible:ring-ring",
+    "focus-visible:ring-offset-2",
+    "focus-visible:ring-offset-background",
+].join(" ");
+
+/* ----------------------------------------
    PREVIOUS BUTTON
 ---------------------------------------- */
 
@@ -253,14 +270,8 @@ export function CarouselPrevious({
             class={cn(
                 "absolute left-4 top-1/2 z-20",
                 "-translate-y-1/2",
-                "inline-flex items-center justify-center",
-                "rounded-full border border-zinc-200",
-                "bg-white/80 p-2 text-zinc-900 shadow-sm",
-                "transition hover:bg-white",
-                "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-zinc-500",
-                "dark:border-zinc-800 dark:bg-zinc-950/80",
-                "dark:text-zinc-100 dark:hover:bg-zinc-900",
+                carouselControlStyles,
+                "p-2",
                 className,
             )}
             attrs={{
@@ -307,14 +318,8 @@ export function CarouselNext({
             class={cn(
                 "absolute right-4 top-1/2 z-20",
                 "-translate-y-1/2",
-                "inline-flex items-center justify-center",
-                "rounded-full border border-zinc-200",
-                "bg-white/80 p-2 text-zinc-900 shadow-sm",
-                "transition hover:bg-white",
-                "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-zinc-500",
-                "dark:border-zinc-800 dark:bg-zinc-950/80",
-                "dark:text-zinc-100 dark:hover:bg-zinc-900",
+                carouselControlStyles,
+                "p-2",
                 className,
             )}
             attrs={{
@@ -361,17 +366,18 @@ export function CarouselIndicator({
             type="button"
             aria-label={`Go to slide ${index + 1}`}
             class={cn(
-                "size-2.5 rounded-full transition-all",
-                "bg-zinc-300 hover:bg-zinc-400",
-                "dark:bg-zinc-700 dark:hover:bg-zinc-500",
+                "size-2.5 rounded-full",
+                "bg-muted-foreground/30",
+                "transition-colors",
+                "hover:bg-muted-foreground/60",
                 className,
             )}
             attrs={{
                 "x-on:click": `goTo(${index})`,
                 "x-bind:class": `currentSlideIndex === ${index}
-                    ? 'bg-zinc-900 dark:bg-white'
-                    : 'bg-zinc-300 dark:bg-zinc-700'`,
-                "x-bind:aria-current": `currentSlideIndex === ${index}`,
+                    ? 'bg-primary'
+                    : 'bg-muted-foreground/30 hover:bg-muted-foreground/60'`,
+                "x-bind:aria-current": `currentSlideIndex === ${index} ? 'true' : 'false'`,
             }}
             {...props}
         />
@@ -395,14 +401,8 @@ export function CarouselPlayPause({
             aria-label="Pause carousel"
             class={cn(
                 "absolute bottom-4 right-4 z-20",
-                "inline-flex items-center justify-center",
-                "rounded-full border border-zinc-200",
-                "bg-white/80 p-2 text-zinc-900 shadow-sm",
-                "transition hover:bg-white",
-                "focus-visible:outline-none focus-visible:ring-2",
-                "focus-visible:ring-zinc-500",
-                "dark:border-zinc-800 dark:bg-zinc-950/80",
-                "dark:text-zinc-100 dark:hover:bg-zinc-900",
+                carouselControlStyles,
+                "p-2",
                 className,
             )}
             attrs={{

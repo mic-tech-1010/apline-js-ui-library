@@ -45,7 +45,7 @@ export function NavbarBrand({
     <a
       href={href}
       class={cn(
-        "shrink-0 text-2xl font-bold text-zinc-900 dark:text-white",
+        "shrink-0 text-2xl font-bold text-foreground",
         className,
       )}
       {...props}
@@ -95,8 +95,7 @@ export function NavbarMenu({
       id="navbar-menu"
       class={cn(
         "absolute inset-x-0 top-full z-40 hidden flex-col gap-2",
-        "border-b border-zinc-200 bg-white p-4 shadow-lg",
-        "dark:border-zinc-800 dark:bg-zinc-950",
+        "border-b border-border bg-background p-4 shadow-lg",
         "md:static md:flex md:w-auto md:flex-row md:items-center",
         "md:gap-5 md:border-0 md:bg-transparent md:p-0 md:shadow-none",
         className,
@@ -154,9 +153,8 @@ export function NavbarTrigger({
       aria-controls="navbar-menu"
       class={cn(
         "inline-flex items-center justify-center rounded-md p-2",
-        "text-zinc-700 hover:bg-zinc-100",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500",
-        "dark:text-zinc-300 dark:hover:bg-zinc-900",
+        "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         "md:hidden",
         className,
       )}
