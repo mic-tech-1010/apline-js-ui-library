@@ -113,7 +113,7 @@ export function Sidebar({
             })}
             aria-label="Sidebar navigation"
             class={cn(
-                "group/sidebar relative z-40 flex h-svh shrink-0 flex-col",
+                "group/sidebar z-40 flex h-svh shrink-0 flex-col",
                 "fixed inset-y-0 md:sticky md:top-0",
                 "w-64 border-border bg-sidebar text-sidebar-foreground",
                 "transition-[width,transform] duration-200 ease-in-out",
