@@ -1,21 +1,10 @@
 import { Html } from "@elysia/html";
 import { Layout } from "../../layout/layout";
-
-import { Button } from "../../components/ui/button";
-
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuLabel,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from "../../components/ui/dropdown-menu";
+import { Link } from "../../components/ui/link";
 
 import {
     SidebarProvider,
     Sidebar,
-    SidebarTrigger,
     SidebarOverlay,
     SidebarHeader,
     SidebarContent,
@@ -26,11 +15,211 @@ import {
     SidebarGroupContent,
     SidebarMenu,
     SidebarMenuItem,
-    SidebarMenuButton,
     SidebarRail,
 } from "../../components/ui/sidebar";
+
 import { PageContent } from "./page-content";
 import { TopBar } from "./top-bar";
+
+const gettingStartedLinks = [
+    {
+        href: "/docs",
+        label: "Introduction",
+        tooltip: "Introduction",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 6.75v10.5m-5.25-5.25h10.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
+                />
+            </svg>
+        ),
+    },
+    {
+        href: "/docs/installation",
+        label: "Installation",
+        tooltip: "Installation",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"
+                />
+            </svg>
+        ),
+    },
+    {
+        href: "/docs/quick-start",
+        label: "Quick Start",
+        tooltip: "Quick start",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="m8 9-3 3 3 3m8-6 3 3-3 3m-3-9-2 12"
+                />
+            </svg>
+        ),
+    },
+];
+
+const componentLinks = [
+    {
+        href: "/docs/components/button",
+        label: "Button",
+        tooltip: "Button",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <rect x="3" y="7" width="18" height="10" rx="3" />
+            </svg>
+        ),
+    },
+    {
+        href: "/docs/components/dropdown-menu",
+        label: "Dropdown Menu",
+        tooltip: "Dropdown Menu",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4 6h16M4 12h16M4 18h10"
+                />
+            </svg>
+        ),
+    },
+    {
+        href: "/docs/components/navbar",
+        label: "Navbar",
+        tooltip: "Navbar",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M3 9h18" />
+            </svg>
+        ),
+    },
+    {
+        href: "/docs/components/sidebar",
+        label: "Sidebar",
+        tooltip: "Sidebar",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M9 4v16" />
+            </svg>
+        ),
+    },
+    {
+        href: "/docs/components/carousel",
+        label: "Carousel",
+        tooltip: "Carousel",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m8 12 3-3 5 6" />
+            </svg>
+        ),
+    },
+    {
+        href: "/docs/components/skeleton",
+        label: "Skeleton",
+        tooltip: "Skeleton",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M7 9h10M7 13h6" />
+            </svg>
+        ),
+    },
+];
+
+const resourceLinks = [
+    {
+        href: "/docs/theming",
+        label: "Theming",
+        tooltip: "Theming",
+        icon: (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                class="size-4 shrink-0"
+            >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3v18M3 12h18" />
+            </svg>
+        ),
+    },
+];
 
 export function HomePage() {
     return (
@@ -39,12 +228,9 @@ export function HomePage() {
             description="Documentation, guides, and component references for our UI library."
         >
             <SidebarProvider class="relative w-full min-w-0 overflow-x-clip">
-
-                {/* SIDEBAR */}
                 <Sidebar>
-
                     <SidebarHeader>
-                        <a
+                        <Link
                             href="/"
                             class="flex items-center gap-3 px-2 py-2"
                         >
@@ -65,14 +251,12 @@ export function HomePage() {
                                     Documentation
                                 </p>
                             </div>
-                        </a>
+                        </Link>
                     </SidebarHeader>
 
                     <SidebarSeparator />
 
                     <SidebarContent>
-
-                        {/* GETTING STARTED */}
                         <SidebarGroup>
                             <SidebarGroupLabel>
                                 Getting Started
@@ -80,105 +264,31 @@ export function HomePage() {
 
                             <SidebarGroupContent>
                                 <SidebarMenu>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs"
-                                            isActive
-                                            tooltip="Introduction"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
+                                    {gettingStartedLinks.map((item) => (
+                                        <SidebarMenuItem>
+                                            <Link
+                                                href={item.href}
+                                                title={item.tooltip}
+                                                class="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                                             >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    d="M12 6.75v10.5m-5.25-5.25h10.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-                                                />
-                                            </svg>
+                                                {item.icon}
 
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Introduction
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs/installation"
-                                            tooltip="Installation"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"
-                                                />
-                                            </svg>
-
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Installation
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs/quick-start"
-                                            tooltip="Quick start"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    d="m8 9-3 3 3 3m8-6 3 3-3 3m-3-9-2 12"
-                                                />
-                                            </svg>
-
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Quick Start
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
+                                                <span
+                                                    attrs={{
+                                                        "x-show": "!collapsed || isMobile",
+                                                    }}
+                                                >
+                                                    {item.label}
+                                                </span>
+                                            </Link>
+                                        </SidebarMenuItem>
+                                    ))}
                                 </SidebarMenu>
                             </SidebarGroupContent>
                         </SidebarGroup>
 
                         <SidebarSeparator />
 
-                        {/* COMPONENTS */}
                         <SidebarGroup>
                             <SidebarGroupLabel>
                                 Components
@@ -186,208 +296,31 @@ export function HomePage() {
 
                             <SidebarGroupContent>
                                 <SidebarMenu>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs/components/button"
-                                            tooltip="Button"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
+                                    {componentLinks.map((item) => (
+                                        <SidebarMenuItem>
+                                            <Link
+                                                href={item.href}
+                                                title={item.tooltip}
+                                                class="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                                             >
-                                                <rect
-                                                    x="3"
-                                                    y="7"
-                                                    width="18"
-                                                    height="10"
-                                                    rx="3"
-                                                />
-                                            </svg>
+                                                {item.icon}
 
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Button
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs/components/dropdown-menu"
-                                            tooltip="Dropdown Menu"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    d="M4 6h16M4 12h16M4 18h10"
-                                                />
-                                            </svg>
-
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Dropdown Menu
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs/components/navbar"
-                                            tooltip="Navbar"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
-                                            >
-                                                <rect
-                                                    x="3"
-                                                    y="4"
-                                                    width="18"
-                                                    height="16"
-                                                    rx="2"
-                                                />
-                                                <path d="M3 9h18" />
-                                            </svg>
-
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Navbar
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs/components/sidebar"
-                                            tooltip="Sidebar"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
-                                            >
-                                                <rect
-                                                    x="3"
-                                                    y="4"
-                                                    width="18"
-                                                    height="16"
-                                                    rx="2"
-                                                />
-                                                <path d="M9 4v16" />
-                                            </svg>
-
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Sidebar
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs/components/carousel"
-                                            tooltip="Carousel"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
-                                            >
-                                                <rect
-                                                    x="3"
-                                                    y="5"
-                                                    width="18"
-                                                    height="14"
-                                                    rx="2"
-                                                />
-                                                <path d="m8 12 3-3 5 6" />
-                                            </svg>
-
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Carousel
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs/components/skeleton"
-                                            tooltip="Skeleton"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
-                                            >
-                                                <rect
-                                                    x="3"
-                                                    y="4"
-                                                    width="18"
-                                                    height="16"
-                                                    rx="2"
-                                                />
-                                                <path d="M7 9h10M7 13h6" />
-                                            </svg>
-
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Skeleton
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
+                                                <span
+                                                    attrs={{
+                                                        "x-show": "!collapsed || isMobile",
+                                                    }}
+                                                >
+                                                    {item.label}
+                                                </span>
+                                            </Link>
+                                        </SidebarMenuItem>
+                                    ))}
                                 </SidebarMenu>
                             </SidebarGroupContent>
                         </SidebarGroup>
 
                         <SidebarSeparator />
 
-                        {/* OTHER */}
                         <SidebarGroup>
                             <SidebarGroupLabel>
                                 Resources
@@ -395,38 +328,28 @@ export function HomePage() {
 
                             <SidebarGroupContent>
                                 <SidebarMenu>
-
-                                    <SidebarMenuItem>
-                                        <SidebarMenuButton
-                                            href="/docs/theming"
-                                            tooltip="Theming"
-                                        >
-                                            <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 24 24"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                stroke-width="1.8"
-                                                class="size-4 shrink-0"
+                                    {resourceLinks.map((item) => (
+                                        <SidebarMenuItem>
+                                            <Link
+                                                href={item.href}
+                                                title={item.tooltip}
+                                                class="flex items-center gap-2 rounded-md px-2 py-2 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                                             >
-                                                <circle cx="12" cy="12" r="9" />
-                                                <path d="M12 3v18M3 12h18" />
-                                            </svg>
+                                                {item.icon}
 
-                                            <span
-                                                attrs={{
-                                                    "x-show": "!collapsed || isMobile",
-                                                }}
-                                            >
-                                                Theming
-                                            </span>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-
+                                                <span
+                                                    attrs={{
+                                                        "x-show": "!collapsed || isMobile",
+                                                    }}
+                                                >
+                                                    {item.label}
+                                                </span>
+                                            </Link>
+                                        </SidebarMenuItem>
+                                    ))}
                                 </SidebarMenu>
                             </SidebarGroupContent>
                         </SidebarGroup>
-
                     </SidebarContent>
 
                     <SidebarSeparator />
@@ -458,21 +381,14 @@ export function HomePage() {
                     </SidebarFooter>
 
                     <SidebarRail />
-
                 </Sidebar>
 
                 <SidebarOverlay />
 
-                {/* DOCUMENTATION CONTENT */}
                 <div class="relative flex min-h-svh w-full min-w-0 flex-1 flex-col bg-background">
-
-                    {/* TOP BAR */}
                     <TopBar />
-
-                    {/* PAGE CONTENT */}
-                   <PageContent />
+                    <PageContent />
                 </div>
-
             </SidebarProvider>
         </Layout>
     );
